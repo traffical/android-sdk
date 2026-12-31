@@ -1,0 +1,44 @@
+{
+  "version": "built-in",
+  "orgId": "org_sample",
+  "projectId": "proj_sample",
+  "env": "production",
+  "hashing": { "unitKey": "userId", "bucketCount": 1000 },
+  "parameters": [
+    { "key": "checkout.button.label", "type": "string", "default": "Buy", "layerId": "layer_checkout", "namespace": "checkout" },
+    { "key": "checkout.free_shipping", "type": "boolean", "default": false, "layerId": "layer_shipping", "namespace": "checkout" }
+  ],
+  "layers": [
+    {
+      "id": "layer_checkout",
+      "policies": [
+        {
+          "id": "policy_label",
+          "key": "button-label",
+          "state": "running",
+          "kind": "static",
+          "conditions": [],
+          "allocations": [
+            { "id": "alloc_control", "key": "control", "name": "Control", "bucketRange": [0, 499], "overrides": {} },
+            { "id": "alloc_now", "key": "now", "name": "Buy now", "bucketRange": [500, 999], "overrides": { "checkout.button.label": "Buy now" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer_shipping",
+      "policies": [
+        {
+          "id": "policy_shipping",
+          "key": "free-shipping-for-pro",
+          "state": "running",
+          "kind": "static",
+          "conditions": [{ "field": "plan", "op": "eq", "value": "pro" }],
+          "allocations": [
+            { "id": "alloc_on", "key": "on", "name": "On", "bucketRange": [0, 999], "overrides": { "checkout.free_shipping": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

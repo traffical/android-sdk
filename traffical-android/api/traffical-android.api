@@ -1,0 +1,338 @@
+public final class io/traffical/android/AssignmentLogEntry {
+	public final fun getAllocationId ()Ljava/lang/String;
+	public final fun getAllocationKey ()Ljava/lang/String;
+	public final fun getAllocationName ()Ljava/lang/String;
+	public final fun getAnonymousId ()Ljava/lang/String;
+	public final fun getBucket ()I
+	public final fun getConfigVersion ()Ljava/lang/String;
+	public final fun getDecisionId ()Ljava/lang/String;
+	public final fun getEnv ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLayerId ()Ljava/lang/String;
+	public final fun getLayerUnitKey ()Ljava/lang/String;
+	public final fun getLayerUnitKeyValue ()Ljava/lang/String;
+	public final fun getModelVersion ()Ljava/lang/String;
+	public final fun getOrgId ()Ljava/lang/String;
+	public final fun getPolicyId ()Ljava/lang/String;
+	public final fun getPolicyKey ()Ljava/lang/String;
+	public final fun getProbability ()Ljava/lang/Double;
+	public final fun getProjectId ()Ljava/lang/String;
+	public final fun getProperties ()Ljava/util/Map;
+	public final fun getSdkName ()Ljava/lang/String;
+	public final fun getSdkVersion ()Ljava/lang/String;
+	public final fun getTimestamp ()Ljava/lang/String;
+	public final fun getType ()Lio/traffical/android/AssignmentType;
+	public final fun getUnitKey ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/traffical/android/AssignmentLogger {
+	public abstract fun log (Lio/traffical/android/AssignmentLogEntry;)V
+}
+
+public final class io/traffical/android/AssignmentType : java/lang/Enum {
+	public static final field DECISION Lio/traffical/android/AssignmentType;
+	public static final field EXPOSURE Lio/traffical/android/AssignmentType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lio/traffical/android/AssignmentType;
+	public static fun values ()[Lio/traffical/android/AssignmentType;
+}
+
+public final class io/traffical/android/AttributionMode : java/lang/Enum {
+	public static final field CUMULATIVE Lio/traffical/android/AttributionMode;
+	public static final field DECISION Lio/traffical/android/AttributionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/traffical/android/AttributionMode;
+	public static fun values ()[Lio/traffical/android/AttributionMode;
+}
+
+public final class io/traffical/android/ConfigSource : java/lang/Enum {
+	public static final field CACHE Lio/traffical/android/ConfigSource;
+	public static final field LOCAL Lio/traffical/android/ConfigSource;
+	public static final field NETWORK Lio/traffical/android/ConfigSource;
+	public static final field NONE Lio/traffical/android/ConfigSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/traffical/android/ConfigSource;
+	public static fun values ()[Lio/traffical/android/ConfigSource;
+}
+
+public abstract interface class io/traffical/android/DeviceInfoProvider {
+	public abstract fun deviceInfo ()Ljava/util/Map;
+}
+
+public abstract interface class io/traffical/android/ErrorListener {
+	public abstract fun onError (Ljava/lang/String;Ljava/lang/Throwable;)V
+}
+
+public abstract interface class io/traffical/android/LifecycleProvider {
+	public abstract fun isInForeground ()Z
+	public abstract fun setListener (Lio/traffical/android/LifecycleProvider$Listener;)V
+}
+
+public abstract interface class io/traffical/android/LifecycleProvider$Listener {
+	public abstract fun onBackground ()V
+	public abstract fun onForeground ()V
+}
+
+public final class io/traffical/android/LogLevel : java/lang/Enum {
+	public static final field DEBUG Lio/traffical/android/LogLevel;
+	public static final field ERROR Lio/traffical/android/LogLevel;
+	public static final field INFO Lio/traffical/android/LogLevel;
+	public static final field NONE Lio/traffical/android/LogLevel;
+	public static final field WARN Lio/traffical/android/LogLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/traffical/android/LogLevel;
+	public static fun values ()[Lio/traffical/android/LogLevel;
+}
+
+public final class io/traffical/android/ParameterDetails {
+	public final fun getDecision ()Lio/traffical/core/DecisionResult;
+	public final fun getError ()Lio/traffical/android/ParameterError;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLayer ()Lio/traffical/core/LayerResolution;
+	public final fun getReason ()Lio/traffical/core/DecisionReason;
+	public final fun getValue ()Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/traffical/android/ParameterError : java/lang/Enum {
+	public static final field GENERAL Lio/traffical/android/ParameterError;
+	public static final field NOT_FOUND Lio/traffical/android/ParameterError;
+	public static final field TYPE_MISMATCH Lio/traffical/android/ParameterError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/traffical/android/ParameterError;
+	public static fun values ()[Lio/traffical/android/ParameterError;
+}
+
+public abstract interface class io/traffical/android/ResultCallback {
+	public abstract fun onResult (Ljava/lang/Object;)V
+}
+
+public abstract interface class io/traffical/android/StateListener {
+	public abstract fun onStateChanged (Lio/traffical/android/TrafficalState;)V
+}
+
+public final class io/traffical/android/TrackOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/util/Map;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/util/Map;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/util/Map;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDecisionId ()Ljava/lang/String;
+	public final fun getEventTimeMs ()Ljava/lang/Long;
+	public final fun getUnitKey ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Double;
+	public final fun getValues ()Ljava/util/Map;
+}
+
+public final class io/traffical/android/TrafficalClient : java/io/Closeable {
+	public fun <init> (Landroid/content/Context;Lio/traffical/android/TrafficalClientOptions;)V
+	public final fun addStateListener (Lio/traffical/android/StateListener;)Ljava/io/Closeable;
+	public final fun addStateListener (Lio/traffical/android/StateListener;Ljava/util/concurrent/Executor;)Ljava/io/Closeable;
+	public static synthetic fun addStateListener$default (Lio/traffical/android/TrafficalClient;Lio/traffical/android/StateListener;Ljava/util/concurrent/Executor;ILjava/lang/Object;)Ljava/io/Closeable;
+	public final fun applyOverrides (Ljava/util/Map;)V
+	public final fun clearOverrides ()V
+	public fun close ()V
+	public final fun closeAndFlush (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun closeAndFlush$default (Lio/traffical/android/TrafficalClient;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun decide (Ljava/util/Map;)Lio/traffical/core/DecisionResult;
+	public final fun decide (Ljava/util/Map;Ljava/util/Map;)Lio/traffical/core/DecisionResult;
+	public final fun flushEvents (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun flushEventsAsync ()V
+	public final fun flushEventsAsync (Ljava/lang/Runnable;)V
+	public final fun flushEventsAsync (Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+	public static synthetic fun flushEventsAsync$default (Lio/traffical/android/TrafficalClient;Ljava/lang/Runnable;Ljava/util/concurrent/Executor;ILjava/lang/Object;)V
+	public final fun getBoolean (Ljava/lang/String;Z)Z
+	public final fun getBoolean (Ljava/lang/String;ZLjava/util/Map;)Z
+	public static synthetic fun getBoolean$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;ZLjava/util/Map;ILjava/lang/Object;)Z
+	public final fun getBooleanDetails (Ljava/lang/String;Z)Lio/traffical/android/ParameterDetails;
+	public final fun getBooleanDetails (Ljava/lang/String;ZLjava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public static synthetic fun getBooleanDetails$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;ZLjava/util/Map;ILjava/lang/Object;)Lio/traffical/android/ParameterDetails;
+	public final fun getConfigVersion ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getDiagnostics ()Lio/traffical/android/TrafficalDiagnostics;
+	public final fun getDouble (Ljava/lang/String;D)D
+	public final fun getDouble (Ljava/lang/String;DLjava/util/Map;)D
+	public static synthetic fun getDouble$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;DLjava/util/Map;ILjava/lang/Object;)D
+	public final fun getDoubleDetails (Ljava/lang/String;D)Lio/traffical/android/ParameterDetails;
+	public final fun getDoubleDetails (Ljava/lang/String;DLjava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public static synthetic fun getDoubleDetails$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;DLjava/util/Map;ILjava/lang/Object;)Lio/traffical/android/ParameterDetails;
+	public final fun getInt (Ljava/lang/String;I)I
+	public final fun getInt (Ljava/lang/String;ILjava/util/Map;)I
+	public static synthetic fun getInt$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;ILjava/util/Map;ILjava/lang/Object;)I
+	public final fun getIntDetails (Ljava/lang/String;I)Lio/traffical/android/ParameterDetails;
+	public final fun getIntDetails (Ljava/lang/String;ILjava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public static synthetic fun getIntDetails$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;ILjava/util/Map;ILjava/lang/Object;)Lio/traffical/android/ParameterDetails;
+	public final fun getJsonArray (Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public final fun getJsonArray (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Ljava/util/List;
+	public static synthetic fun getJsonArray$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ljava/util/List;
+	public final fun getJsonArrayDetails (Ljava/lang/String;Ljava/util/List;)Lio/traffical/android/ParameterDetails;
+	public final fun getJsonArrayDetails (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public static synthetic fun getJsonArrayDetails$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Lio/traffical/android/ParameterDetails;
+	public final fun getJsonObject (Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map;
+	public final fun getJsonObject (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Ljava/util/Map;
+	public static synthetic fun getJsonObject$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Ljava/util/Map;
+	public final fun getJsonObjectDetails (Ljava/lang/String;Ljava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public final fun getJsonObjectDetails (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public static synthetic fun getJsonObjectDetails$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lio/traffical/android/ParameterDetails;
+	public final fun getLong (Ljava/lang/String;J)J
+	public final fun getLong (Ljava/lang/String;JLjava/util/Map;)J
+	public static synthetic fun getLong$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;JLjava/util/Map;ILjava/lang/Object;)J
+	public final fun getLongDetails (Ljava/lang/String;J)Lio/traffical/android/ParameterDetails;
+	public final fun getLongDetails (Ljava/lang/String;JLjava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public static synthetic fun getLongDetails$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;JLjava/util/Map;ILjava/lang/Object;)Lio/traffical/android/ParameterDetails;
+	public final fun getOverrides ()Ljava/util/Map;
+	public final fun getParams (Ljava/util/Map;)Ljava/util/Map;
+	public final fun getParams (Ljava/util/Map;Ljava/util/Map;)Ljava/util/Map;
+	public final fun getStableId ()Ljava/lang/String;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getString (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun getString (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+	public static synthetic fun getString$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun getStringDetails (Ljava/lang/String;Ljava/lang/String;)Lio/traffical/android/ParameterDetails;
+	public final fun getStringDetails (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lio/traffical/android/ParameterDetails;
+	public static synthetic fun getStringDetails$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lio/traffical/android/ParameterDetails;
+	public final fun identify (Ljava/lang/String;)V
+	public final fun initialize (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun initializeAsync ()V
+	public final fun initializeAsync (Ljava/lang/Runnable;)V
+	public final fun initializeAsync (Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+	public static synthetic fun initializeAsync$default (Lio/traffical/android/TrafficalClient;Ljava/lang/Runnable;Ljava/util/concurrent/Executor;ILjava/lang/Object;)V
+	public final fun refreshConfig (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun refreshConfigAsync ()V
+	public final fun refreshConfigAsync (Lio/traffical/android/ResultCallback;)V
+	public final fun refreshConfigAsync (Lio/traffical/android/ResultCallback;Ljava/util/concurrent/Executor;)V
+	public static synthetic fun refreshConfigAsync$default (Lio/traffical/android/TrafficalClient;Lio/traffical/android/ResultCallback;Ljava/util/concurrent/Executor;ILjava/lang/Object;)V
+	public final fun reset ()V
+	public final fun setContext (Ljava/util/Map;)V
+	public final fun track (Ljava/lang/String;)V
+	public final fun track (Ljava/lang/String;Ljava/util/Map;)V
+	public final fun track (Ljava/lang/String;Ljava/util/Map;Lio/traffical/android/TrackOptions;)V
+	public static synthetic fun track$default (Lio/traffical/android/TrafficalClient;Ljava/lang/String;Ljava/util/Map;Lio/traffical/android/TrackOptions;ILjava/lang/Object;)V
+	public final fun trackExposure (Lio/traffical/core/DecisionResult;)V
+	public final fun updateContext (Ljava/util/Map;)V
+	public final fun waitForReady (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun waitForReady$default (Lio/traffical/android/TrafficalClient;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun waitForReadyAsync (JLio/traffical/android/ResultCallback;)V
+	public final fun waitForReadyAsync (JLio/traffical/android/ResultCallback;Ljava/util/concurrent/Executor;)V
+	public static synthetic fun waitForReadyAsync$default (Lio/traffical/android/TrafficalClient;JLio/traffical/android/ResultCallback;Ljava/util/concurrent/Executor;ILjava/lang/Object;)V
+}
+
+public final class io/traffical/android/TrafficalClientOptions {
+	public static final field Companion Lio/traffical/android/TrafficalClientOptions$Companion;
+	public static final field DEFAULT_BASE_URL Ljava/lang/String;
+	public synthetic fun <init> (Lio/traffical/android/TrafficalClientOptions$Builder;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getApiKey ()Ljava/lang/String;
+	public final fun getAssignmentLogger ()Lio/traffical/android/AssignmentLogger;
+	public final fun getAttributionMode ()Lio/traffical/android/AttributionMode;
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getBatchSize ()I
+	public final fun getConfigTimeoutMs ()J
+	public final fun getDeduplicateAssignmentLogger ()Z
+	public final fun getDeduplicateExposures ()Z
+	public final fun getDeviceInfoProvider ()Lio/traffical/android/DeviceInfoProvider;
+	public final fun getDisableCloudEvents ()Z
+	public final fun getEnv ()Ljava/lang/String;
+	public final fun getEventsTimeoutMs ()J
+	public final fun getExposureOnEvaluate ()Z
+	public final fun getExposureSessionTtlMs ()J
+	public final fun getFlushIntervalMs ()J
+	public final fun getLifecycleProvider ()Lio/traffical/android/LifecycleProvider;
+	public final fun getLocalConfig ()Ljava/lang/String;
+	public final fun getLogLevel ()Lio/traffical/android/LogLevel;
+	public final fun getLogger ()Lio/traffical/android/TrafficalLogger;
+	public final fun getOnError ()Lio/traffical/android/ErrorListener;
+	public final fun getOrgId ()Ljava/lang/String;
+	public final fun getProjectId ()Ljava/lang/String;
+	public final fun getRefreshIntervalMs ()J
+	public final fun getTrackDecisions ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/traffical/android/TrafficalClientOptions$Builder {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun build ()Lio/traffical/android/TrafficalClientOptions;
+	public final fun getAssignmentLogger ()Lio/traffical/android/AssignmentLogger;
+	public final fun getAttributionMode ()Lio/traffical/android/AttributionMode;
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getBatchSize ()I
+	public final fun getConfigTimeoutMs ()J
+	public final fun getDeduplicateAssignmentLogger ()Z
+	public final fun getDeduplicateExposures ()Z
+	public final fun getDeviceInfoProvider ()Lio/traffical/android/DeviceInfoProvider;
+	public final fun getDisableCloudEvents ()Z
+	public final fun getEventsTimeoutMs ()J
+	public final fun getExposureOnEvaluate ()Z
+	public final fun getExposureSessionTtlMs ()J
+	public final fun getFlushIntervalMs ()J
+	public final fun getLifecycleProvider ()Lio/traffical/android/LifecycleProvider;
+	public final fun getLocalConfig ()Ljava/lang/String;
+	public final fun getLogLevel ()Lio/traffical/android/LogLevel;
+	public final fun getLogger ()Lio/traffical/android/TrafficalLogger;
+	public final fun getOnError ()Lio/traffical/android/ErrorListener;
+	public final fun getRefreshIntervalMs ()J
+	public final fun getTrackDecisions ()Z
+	public final fun setAssignmentLogger (Lio/traffical/android/AssignmentLogger;)V
+	public final fun setAttributionMode (Lio/traffical/android/AttributionMode;)V
+	public final fun setBaseUrl (Ljava/lang/String;)V
+	public final fun setBatchSize (I)V
+	public final fun setConfigTimeoutMs (J)V
+	public final fun setDeduplicateAssignmentLogger (Z)V
+	public final fun setDeduplicateExposures (Z)V
+	public final fun setDeviceInfoProvider (Lio/traffical/android/DeviceInfoProvider;)V
+	public final fun setDisableCloudEvents (Z)V
+	public final fun setEventsTimeoutMs (J)V
+	public final fun setExposureOnEvaluate (Z)V
+	public final fun setExposureSessionTtlMs (J)V
+	public final fun setFlushIntervalMs (J)V
+	public final fun setLifecycleProvider (Lio/traffical/android/LifecycleProvider;)V
+	public final fun setLocalConfig (Ljava/lang/String;)V
+	public final fun setLogLevel (Lio/traffical/android/LogLevel;)V
+	public final fun setLogger (Lio/traffical/android/TrafficalLogger;)V
+	public final fun setOnError (Lio/traffical/android/ErrorListener;)V
+	public final fun setRefreshIntervalMs (J)V
+	public final fun setTrackDecisions (Z)V
+}
+
+public final class io/traffical/android/TrafficalClientOptions$Companion {
+}
+
+public final class io/traffical/android/TrafficalDiagnostics {
+	public final fun getDroppedEvents ()I
+	public final fun getLastError ()Ljava/lang/String;
+	public final fun getQueuedEvents ()I
+	public final fun getRejectedBundles ()I
+	public final fun getResolutionErrors ()I
+	public final fun getSideEffectErrors ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/traffical/android/TrafficalLogger {
+	public abstract fun log (Lio/traffical/android/LogLevel;Ljava/lang/String;Ljava/lang/Throwable;)V
+}
+
+public final class io/traffical/android/TrafficalState {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfigVersion ()Ljava/lang/String;
+	public final fun getHasConfig ()Z
+	public final fun getSource ()Lio/traffical/android/ConfigSource;
+	public final fun getStatus ()Lio/traffical/android/TrafficalState$Status;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/traffical/android/TrafficalState$Status : java/lang/Enum {
+	public static final field CLOSED Lio/traffical/android/TrafficalState$Status;
+	public static final field ERROR Lio/traffical/android/TrafficalState$Status;
+	public static final field NOT_READY Lio/traffical/android/TrafficalState$Status;
+	public static final field READY Lio/traffical/android/TrafficalState$Status;
+	public static final field STALE Lio/traffical/android/TrafficalState$Status;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/traffical/android/TrafficalState$Status;
+	public static fun values ()[Lio/traffical/android/TrafficalState$Status;
+}
+

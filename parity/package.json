@@ -1,0 +1,12 @@
+{
+  "name": "traffical-android-parity",
+  "private": true,
+  "type": "module",
+  "description": "Differential test: the Kotlin engine against the published JavaScript engine",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "@traffical/core": "0.12.2"
+  }
+}

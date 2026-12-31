@@ -1,0 +1,142 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Build, lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      # Tests on the JVM, ktlint, Android lint, the public API, and calls that Android 5 does not have.
+      - run: ./gradlew check
+      - name: Build what would be published
+        run: ./gradlew publishToMavenLocal -PsignAllPublications=false
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: reports
+          path: "**/build/reports/"
+
+  fuzz:
+    name: Fuzz the config parser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      - run: >
+          ./gradlew :traffical-core:test --tests '*BundleParserTest'
+          -Ptraffical.fuzzIterations=500000 -Ptraffical.fuzzSeed=${{ github.run_number }}
+
+  parity:
+    name: Compare with the JavaScript and Python SDKs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Generate random cases, others in every run
+        working-directory: parity
+        run: |
+          npm ci
+          mkdir -p build
+          node generate.mjs --cases 20000 --seed ${{ github.run_number }} > build/cases.jsonl
+          node patterns.mjs --cases 200000 --seed ${{ github.run_number }} > build/patterns.jsonl
+      - name: Kotlin against JavaScript
+        run: >
+          ./gradlew :traffical-core:test --tests '*ParityTest' --tests '*PatternsTest'
+          -Ptraffical.parityCases="$PWD/parity/build/cases.jsonl"
+          -Ptraffical.patternCases="$PWD/parity/build/patterns.jsonl"
+      - name: Python against JavaScript
+        working-directory: parity
+        run: |
+          pip install traffical
+          python check_python.py build/cases.jsonl
+
+  device:
+    # The app of this test is optimized by R8, like the apps that use the SDK.
+    name: Device tests, API ${{ matrix.api-level }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api-level: 21
+            target: default
+          - api-level: 36
+            target: google_apis
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew :device-tests:assembleRelease :sample:assembleRelease
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          disable-animations: false
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: scripts/device-tests.sh
+
+  spec-pin:
+    name: sdk-spec is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - name: Fail if the pinned sdk-spec is not the latest release
+        working-directory: sdk-spec
+        run: |
+          set -euo pipefail
+          git fetch --tags --force origin
+          latest="$(git tag -l 'v*' --sort=-v:refname | head -n1)"
+          if [ "$(git rev-parse HEAD)" != "$(git rev-list -n1 "$latest")" ]; then
+            echo "::error::sdk-spec is pinned to $(git describe --tags --always), but the latest release is $latest."
+            exit 1
+          fi

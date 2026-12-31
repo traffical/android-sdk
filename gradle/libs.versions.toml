@@ -1,0 +1,47 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+# Versions the published artifacts ask for. They are deliberately older than the
+# compiler so that apps on an older Kotlin can consume the SDK.
+kotlin-api = "2.2"
+kotlin-stdlib = "2.2.21"
+coroutines = "1.10.2"
+ktlint-gradle = "15.0.1"
+ktlint = "1.8.0"
+animalsniffer-tool = "1.30.0"
+animalsniffer-gradle = "2.0.1"
+# Keep the API level in the name of the artifact equal to minSdk.
+android-signatures = "0.18.1"
+binary-compatibility = "0.18.2"
+dokka = "2.3.1"
+maven-publish = "0.37.0"
+junit = "5.14.1"
+robolectric = "4.18.1"
+
+compileSdk = "37"
+minSdk = "21"
+
+[libraries]
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin-stdlib" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+junit4 = { module = "junit:junit", version = "4.13.2" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-test-core = { module = "androidx.test:core", version = "1.7.0" }
+
+android-signatures = { module = "com.toasttab.android:gummy-bears-api-21", version.ref = "android-signatures" }
+asm-tree = { module = "org.ow2.asm:asm-tree", version = "9.9" }
+kotlin-metadata = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
+
+[plugins]
+android-library = { id = "com.android.library", version.ref = "agp" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+animalsniffer = { id = "ru.vyarus.animalsniffer", version.ref = "animalsniffer-gradle" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-gradle" }
+binary-compatibility = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binary-compatibility" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
